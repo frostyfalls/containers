@@ -1,0 +1,6 @@
+FROM quay.io/fedora/fedora-minimal:45@sha256:dc51b62a4414081d87f023646c99adaedf7562587ef6726744dde1457f65245b
+RUN microdnf install -y --nodocs --setopt install_weak_deps=0 hugo && \
+	microdnf clean -y all
+WORKDIR /w
+EXPOSE 1313/tcp
+ENTRYPOINT ["hugo"]
